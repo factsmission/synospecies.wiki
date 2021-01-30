@@ -1,5 +1,7 @@
 This page describes how data gets into the RDF stores used by SynoSpecies. Some links in this document point to private repositories, they are provided as a convenience for those who have access to these repositories but the referred contents are not needed to understand this document.
 
+## From the TratmentBank to GitHub repository
+
 The starting point are RDF/XML documents provided by Plazi TreatmentBank, for example, this resource: http://tb.plazi.org/GgServer/lodRdf/03A587ED3239FFD383E9FC842CD7FB02
 
 > **Caveat**
@@ -15,3 +17,8 @@ The above steps are all run in a docker-container running on ld.plazi.org  using
 
 > **Note:**
 > An SSH keypair register as GitHub deploy key is used for `git push` operation. When there were too many changes since the last update this operation fails. In this case manual intervention is required to perform the `git push` via HTTPS rather than SSH and personal credentials instead of the deploy-key.
+
+## From the GitHub repository to the AllegroRDF Store
+
+The [treatments-rdf repository](https://github.com/plazi/treatments-rdf/) notifies a webhook eposed by a [PSPS](https://github.com/factsmission/psps/) instance on ld.plazi.org whenever data has been pushed to the repository.
+
