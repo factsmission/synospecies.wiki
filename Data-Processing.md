@@ -20,5 +20,10 @@ The above steps are all run in a docker-container running on ld.plazi.org  using
 
 ## From the GitHub repository to the AllegroRDF Store
 
-The [treatments-rdf repository](https://github.com/plazi/treatments-rdf/) notifies a webhook eposed by a [PSPS](https://github.com/factsmission/psps/) instance on ld.plazi.org whenever data has been pushed to the repository.
+The [treatments-rdf repository](https://github.com/plazi/treatments-rdf/) notifies a webhook exposed by a [PSPS](https://github.com/factsmission/psps/) instance on ld.plazi.org whenever data has been pushed to the repository. The PSPS instance is configured in [config.ttl](https://github.com/plazi/ld.plazi.org-config/blob/master/config-psps-treatments/config.ttl) to:
+
+- use the repository `treatments` on the AllegroGraph server (which is launched in the same docker-compose as PSPS).
+- set a `psps:postUploadStatement` SPARQL Update statement that adds prefix properties (e.g. `tp:genusPrefix2`) to allow for faster queries.
+
+With this configuration, PSPS will get the new data from the GitHub repository and update the Triple Store (the AllegroGraph instance) whenever new data is pushed to the repository.
 
