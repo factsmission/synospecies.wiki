@@ -25,5 +25,5 @@ The [treatments-rdf repository](https://github.com/plazi/treatments-rdf/) notifi
 - use the repository `treatments` on the AllegroGraph server (which is launched in the same docker-compose as PSPS).
 - set a `psps:postUploadStatement` SPARQL Update statement that adds prefix properties (e.g. `tp:genusPrefix2`) to allow for faster queries.
 
-With this configuration, PSPS will get the new data from the GitHub repository and update the Triple Store (the AllegroGraph instance) whenever new data is pushed to the repository.
+With this configuration, PSPS will get the new data from the GitHub repository and update the Triple Store (the AllegroGraph instance) whenever new data is pushed to the repository. PSPS creates one named graph per RDF file in the GitHub repository. The default graph exposed by the SPARQL endpoint is the union of all these graphs. As soon as the data is processed by PSPS it can be queried and used in the [synospecies webapp](https://synospecies.plazi.org/) by setting `https://treatment.ld.plazi.org/sparql` as *Sparql endpoint serving the Plazi Treatment Data* in the *Settings* tab.
 
