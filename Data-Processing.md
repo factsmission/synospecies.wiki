@@ -27,3 +27,7 @@ The [treatments-rdf repository](https://github.com/plazi/treatments-rdf/) notifi
 
 With this configuration, PSPS will get the new data from the GitHub repository and update the Triple Store (the AllegroGraph instance) whenever new data is pushed to the repository. PSPS creates one named graph per RDF file in the GitHub repository. The default graph exposed by the SPARQL endpoint is the union of all these graphs. As soon as the data is processed by PSPS it can be queried and used in the [synospecies webapp](https://synospecies.plazi.org/) by setting `https://treatment.ld.plazi.org/sparql` as *Sparql endpoint serving the Plazi Treatment Data* in the *Settings* tab.
 
+## Publication of the Data to Lindas
+
+An [ldbar-deploy-cron](https://github.com/plazi/ld.plazi.org-config/tree/master/ldbar-deploy-cron) docker container provides a cron-job executed daily. The executed script gets all the triples (i.e. the quads without the `graph`-element) from Allegro, uses the unix commands `sort` and `uniq` to remove duplicates, and uploads the data to [Lindas](https://lindas.admin.ch/)
+
