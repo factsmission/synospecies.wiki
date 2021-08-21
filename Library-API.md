@@ -7,7 +7,7 @@ const synonymGroup = new SynonymGroup(sparqlEndpoint, "Sadayoshia acamar");
 
 for await (const justifiedSynonim of synonymGroup) {
   //do something with synonym
-  for await (const justification of justifiedSynonim.hustifications) {
+  for await (const justification of justifiedSynonim.justifications) {
     //do something with justification 
   }
 }
