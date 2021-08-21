@@ -12,6 +12,6 @@ for await (const justifiedSynonim of synonymGroup) {
   }
 }
 
-myStopButton.on("click", () => synonymGroup.abortSearch())
+myStopButton.addEventListener("click", () => synonymGroup.abortSearch())
 
 ```
