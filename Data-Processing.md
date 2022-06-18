@@ -2,7 +2,7 @@ This page describes how data gets into the RDF stores used by SynoSpecies. Some 
 
 ## From the TreatmentBank to GitHub repository
 
-The starting point are XML documents provided by Plazi TreatmentBank. The GoldenGate Server uploads this automatically to the [treatments-xml](https://github.com/plazi/treatments-rdf/) GitHub repository if/when the QC requirements are fulfilled.
+The starting point are XML documents provided by Plazi TreatmentBank. The GoldenGate Server uploads this automatically to the [treatments-xml](https://github.com/plazi/treatments-xml/) GitHub repository if/when the QC requirements are fulfilled.
 
 From there, they are converted using [a GitHub action](https://github.com/plazi/gg2rdf) into RDF and serialized as [Turtle](https://www.w3.org/TR/turtle/)—a relatively human-readable RDF format—and deposited into the [treatments-rdf](https://github.com/plazi/treatments-rdf/) repository. This takes about ten minutes.
 
