@@ -2,10 +2,12 @@ This page describes how data gets into the RDF stores used by SynoSpecies. Some 
 
 ## From the TreatmentBank to GitHub repository
 
-The starting point are RDF/XML documents provided by Plazi TreatmentBank, for example, this resource: http://tb.plazi.org/GgServer/lodRdf/03A587ED3239FFD383E9FC842CD7FB02
+The starting point are XML documents provided by Plazi TreatmentBank added to the [treatments-xml](https://github.com/plazi/treatments-rdf/) GitHub repository.
+
+From there, they are converted using a GitHub action into RDF and serialized as [Turtle](https://www.w3.org/TR/turtle/)—a relatively human-readable RDF format—and deposited into the [treatments-rdf](https://github.com/plazi/treatments-rdf/) repository. This takes about ten minutes.
 
 <details><summary><i>Caveat<i></summary>
-<blockquote>The Plazi TreatmentBank provides two RDF representations for each treatment. For example for the treatment http://treatment.plazi.org/id/03A587ED-3239-FFD3-83E9-FC842CD7FB02 two different RDF representation can be retrieved from the following URIs:
+<blockquote>The Plazi TreatmentBank provides two RDF representations for each treatment. For example, for the treatment http://treatment.plazi.org/id/03A587ED-3239-FFD3-83E9-FC842CD7FB02 two different RDF representation can be retrieved from the following URIs:
 <ul><li>
 http://tb.plazi.org/GgServer/rdf/03A587ED3239FFD383E9FC842CD7FB02
 </li><li>
@@ -13,10 +15,6 @@ http://tb.plazi.org/GgServer/lodRdf/03A587ED3239FFD383E9FC842CD7FB02
 </li></ul>
 The second one more frequently uses URIs (IRIs) rather than literals and is thus better suited for Linked Data applications. This representation is the one returned when requesting (i.e. setting the `Accept`-Header to) `application/rdf+xml` on the main URI representing the treatment (http://treatment.plazi.org/id/03A587ED-3239-FFD3-83E9-FC842CD7FB02).
 </blockquote></details>
-
-These RDF/XML documents are uploaded automatically into the [treatments-xml](https://github.com/plazi/treatments-rdf/) GitHub repository.
-
-From there, they are converted using a GitHub action into [Turtle](https://www.w3.org/TR/turtle/)—a relatively human-readable RDF format—and deposited into the [treatments-rdf](https://github.com/plazi/treatments-rdf/) repository. This takes about ten minutes.
 
 ## From the GitHub Repository to the Triple Store
 
